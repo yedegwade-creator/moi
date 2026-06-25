@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Générateur de CV Professionnel</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Librairie pour transformer le HTML en PDF facilement -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+    <header>
+        <h1>Créateur de CV Professionnel</h1>
+        <p>Remplissez les champs pour voir votre CV s'actualiser en direct</p>
+    </header>
+
+    <div class="container">
+        <!-- Formulaire de saisie -->
+        <div class="form-side">
+            <h2>Vos Informations</h2>
+            <input type="text" id="input-name" placeholder="Nom complet (ex: Jean Dupont)">
+            <input type="text" id="input-title" placeholder="Titre du profil (ex: Électricien Industriel)">
+            <input type="email" id="input-email" placeholder="Adresse Email">
+            <input type="text" id="input-phone" placeholder="Téléphone">
+            
+            <h3>Expérience Professionnelle</h3>
+            <textarea id="input-exp" rows="4" placeholder="Décrivez vos expériences..."></textarea>
+
+            <h3>Formations & Diplômes</h3>
+            <textarea id="input-edu" rows="4" placeholder="Vos diplômes, certifications..."></textarea>
+
+            <h3>Compétences</h3>
+            <input type="text" id="input-skills" placeholder="Compétences (séparées par des virgules)">
+
+            <button id="download-btn">Télécharger le CV en PDF</button>
+        </div>
+
+        <!-- Aperçu du CV en temps réel -->
+        <div class="preview-side">
+            <div id="cv-template" class="cv-paper">
+                <div class="cv-header">
+                    <h2 id="view-name">Votre Nom</h2>
+                    <p id="view-title" class="cv-job-title">Votre Futur Métier</p>
+                    <div class="cv-contact">
+                        <span id="view-email">email@exemple.com</span> | <span id="view-phone">Téléphone</span>
+                    </div>
+                </div>
+                <hr>
+                <div class="cv-body">
+                    <div class="cv-section">
+                        <h3>Expériences Professionnelles</h3>
+                        <p id="view-exp" style="white-space: pre-line;">Détails de vos expériences...</p>
+                    </div>
+                    <div class="cv-section">
+                        <h3>Formations</h3>
+                        <p id="view-edu" style="white-space: pre-line;">Détails de vos formations...</p>
+                    </div>
+                    <div class="cv-section">
+                        <h3>Compétences</h3>
+                        <div id="view-skills" class="skills-container"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
